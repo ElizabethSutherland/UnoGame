@@ -32,12 +32,15 @@ public class numberCard extends Card{
     /**
      * Compares a numberCard with any other Card
      * @param other the card that the original card is compared to
-     * @return true if the two cards share all the same characteristics, false if not
+     * @return true if the two cards share the same number or color, false if not
      */
     @Override
     public boolean compare(Card other) {
+        if (this.getColor().equals(other.getColor())){
+            return true;
+        }
         if(other instanceof numberCard){
-            if(this.num == ((numberCard) other).num || this.getColor().equals(other.getColor())){
+            if(this.num == ((numberCard) other).num){
                 return true;
             }
         }
