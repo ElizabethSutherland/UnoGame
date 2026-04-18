@@ -26,6 +26,14 @@ public class Player {
     }
 
     /**
+     * Adds a card to the player's hand.
+     * @param c the Card to be added.
+     */
+    public void add(Card c) {
+        cards.add(c);
+    }
+
+    /**
      * Gets a player's name.
      * @return the name of the player.
      */

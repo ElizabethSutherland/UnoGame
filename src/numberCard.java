@@ -47,4 +47,6 @@ public class numberCard extends Card{
        return false;
     }
 
+    // method getProperties
+
 }

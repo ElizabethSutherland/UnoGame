@@ -49,6 +49,7 @@ public class Game {
             Player newPlayer = new Player(name);
             players.add(newPlayer);
         }
+        distributeCards();
     }
 
     /**
@@ -56,9 +57,13 @@ public class Game {
      * the remaining ones to the draw pile. (used in Game constructor)
      */
     public void distributeCards() {
-
-
-
+        createCardDeck();
+        for (int i = 0; i < players.size(); i++) {
+            for (int j = 0; j < 7; i++) {
+                Card c = drawPile.pop();
+                players.get(i).add(c);
+            }
+        }
     }
 
     public void createCardDeck() {
@@ -201,6 +206,8 @@ public class Game {
         initialDeck.add(c);
         c2 = new actionCard(color, "WildDrawFour");
         initialDeck.add(c);
+
+        shuffle(initialDeck);
     }
 
     /**
