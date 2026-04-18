@@ -1,0 +1,106 @@
+import java.util.Stack;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+/**
+ * A class that represents a Game of Uno.
+ *
+ * @author Elizabeth Sutherland
+ * @author Melina Schaum
+ */
+public class Game {
+    /**
+     * An ArrayList of Players that represents the Game's players.
+     */
+    private ArrayList<Player> players = new ArrayList<>();
+    /**
+     * A Stack of Cards that represents the draw pile.
+     */
+    private Stack<Card> drawPile = new Stack<>();
+    /**
+     * A Stack of Cards that represents the discard pile.
+     */
+    private Stack<Card> discardPile = new Stack<>();
+
+    /**
+     * Creates a new Game, initializing players through scanner input and creating card stacks/distributing cards to players
+     * through the distributeCards() method
+     */
+    public Game() {
+        return;
+    }
+
+    /**
+     * Creates a standard deck of Uno cards, distributes 7 of them to each player, and adds
+     * the remaining ones to the draw pile. (used in Game constructor)
+     */
+    public void distributeCards() {
+        return;
+    }
+
+    /**
+     * Completes a single turn of play for a player.
+     * @param i the index in the players array that corresponds to the specific player.
+     */
+    public void play(int i) {
+        Player p = players.get(i);
+    }
+
+    /**
+     * Checks whether the draw pile is empty.
+     * @return true if it is empty, false if not.
+     */
+    public boolean drawPileEmpty() {
+        return false;
+    }
+
+    /**
+     * Checks whether any of the Game's players are out of cards.
+     * @return true if a player is out of cards, false if not.
+     */
+    public boolean playerDone() {
+        return false;
+    }
+
+    /**
+     * Shuffles the discard pile once the draw pile is empty and randomly redistributes all the cards back to the drawPile stack.
+     */
+    public void shuffle() {
+        return;
+    }
+
+    /**
+     * Plays an entire game of uno.
+     */
+    public void playGame() {
+        return;
+    }
+
+
+
+    // Supplementary notes that may be helpful:
+    // On each player's turn:
+    // method that (using help from the "compare" methods in card class) traverses through cards in players hand and checks
+    // which ones can be played on the top card in the discard pile (lists options using getName methods in card classes and tells user to pick
+    // appropriate index in their array of cards (if not, call a method that allows user to draw a card from the draw pile)
+    // this card is then placed on top of the discard stack. (if card is +4 or a wild, then player will be prompted to change its color)
+
+    // If the top card is an action card:
+    // beforehand...if card on top of discard is an action card, then take the appropriate action.
+    // skip: update i in the arraylist so that it refers to the next player (boolean saying it was acknowledged)
+    // draw 2: player must automatically draw two cards from the draw pile...cards should be added to their arraylist of cards
+    // draw 4: the player who plays this card will be prompted to change the color of the card....the player who receives it will
+    // have to draw 4 cards from the draw pile...they will be added to their card arraylist
+    // reverse: switches the state of the "clockwise" boolean, impacting the way i changes and in what order the players
+    // are accessed in the arraylist
+
+
+    // Supposed to use stacks here: (undo-redo?)
+    // will need a method for drawing card from draw pile
+    // will need a method for discarding card in discard pile
+
+
+    // big method that runs the entire game (using methods above + some others from card class)
+
+    // if draw pile (stack) is empty, then cards in draw pile need to be shuffled somehow and added to the draw pile
+}
