@@ -1,3 +1,4 @@
+import java.util.Random;
 import java.util.Stack;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -20,7 +21,7 @@ public class Game {
     /**
      * A Stack of Cards that represents the discard pile.
      */
-    private Stack<Card> discardPile = new Stack<>();
+    private ArrayList<Card> discardPile = new ArrayList<>();
 
     /**
      * Creates a new Game, initializing players through scanner input and creating card stacks/distributing cards to players
@@ -64,9 +65,18 @@ public class Game {
 
     /**
      * Shuffles the discard pile once the draw pile is empty and randomly redistributes all the cards back to the drawPile stack.
+     * @param deck the discard pile that needs to be shuffled.
      */
-    public void shuffle() {
-        return;
+    public void shuffle(ArrayList<Card> deck) {
+        Random rnd = new Random();
+        Stack<Card> shuffledDeck = new Stack<>();
+        int size = deck.size();
+        for (int i = 0; i < size; i++ ){ //Runs for each card in the given deck.
+            int index = rnd.nextInt(0, deck.size()); //Picks a random card from the deck and adds it to a new stack.
+            shuffledDeck.push(deck.get(index));
+            deck.remove(index); //Removes random card from original deck, so that it isn't picked again.
+        }
+        drawPile = shuffledDeck; //Updates the drawPile to be the newly shuffled stack.
     }
 
     /**
