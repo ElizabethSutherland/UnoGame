@@ -35,6 +35,18 @@ public class actionCard extends Card{
      */
     @Override
     public boolean compare(Card other) {
-        return true;
+        if (this.type.equals("Wild") || this.type.equals("WildDrawFour")) {
+            return true;
+        }
+        if (this.getColor().equals(other.getColor())){
+            return true;
+        }
+        if(other instanceof actionCard){
+            if(this.type.equals(((actionCard) other).type)){
+                return true;
+            }
+        }
+        return false;
     }
+
 }
