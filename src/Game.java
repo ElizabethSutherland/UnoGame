@@ -28,7 +28,27 @@ public class Game {
      * through the distributeCards() method
      */
     public Game() {
-        return;
+        Scanner in = new Scanner(System.in);
+        boolean valid = false;
+        int num = 0;
+        while(!valid) {
+            System.out.println("How many players?: ");
+            num = in.nextInt();
+
+            if (num < 2 || num > 6) {
+                System.out.println("Invalid number of players. Please enter a new number of players.");
+            }
+            else {
+                valid = true;
+            }
+        }
+
+        for (int i = 0; i < num; i++) {
+            System.out.println("Enter player " + (i + 1) + "'s name: ");
+            String name = in.next();
+            Player newPlayer = new Player(name);
+            players.add(newPlayer);
+        }
     }
 
     /**
@@ -36,7 +56,151 @@ public class Game {
      * the remaining ones to the draw pile. (used in Game constructor)
      */
     public void distributeCards() {
-        return;
+
+
+
+    }
+
+    public void createCardDeck() {
+        ArrayList<Card> initialDeck = new ArrayList<>();
+
+        // Creates all Red cards
+        String color = "Red";
+        numberCard c = new numberCard(color, 0);
+        initialDeck.add(c);
+
+        for (int i = 1; i < 10; i++) {
+            c = new numberCard(color, i);
+            initialDeck.add(c);
+            c = new numberCard(color, i);
+            initialDeck.add(c);
+
+        }
+
+        actionCard c2 = new actionCard(color, "DrawTwo");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "DrawTwo");
+        initialDeck.add(c);
+
+        c2 = new actionCard(color, "Skip");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "Skip");
+        initialDeck.add(c);
+
+
+        c2 = new actionCard(color, "Reverse");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "Reverse");
+        initialDeck.add(c);
+
+        c2 = new actionCard(color, "Wild");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "WildDrawFour");
+        initialDeck.add(c);
+
+
+        // Creates all Green Cards
+        color = "Green";
+        c = new numberCard(color, 0);
+        initialDeck.add(c);
+
+        for (int i = 1; i < 10; i++) {
+            c = new numberCard(color, i);
+            initialDeck.add(c);
+            c = new numberCard(color, i);
+            initialDeck.add(c);
+
+        }
+
+        c2 = new actionCard(color, "DrawTwo");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "DrawTwo");
+        initialDeck.add(c);
+
+        c2 = new actionCard(color, "Skip");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "Skip");
+        initialDeck.add(c);
+
+
+        c2 = new actionCard(color, "Reverse");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "Reverse");
+        initialDeck.add(c);
+
+        c2 = new actionCard(color, "Wild");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "WildDrawFour");
+        initialDeck.add(c);
+
+        // Creates all yellow cards
+        color = "Yellow";
+        c = new numberCard(color, 0);
+        initialDeck.add(c);
+
+        for (int i = 1; i < 10; i++) {
+            c = new numberCard(color, i);
+            initialDeck.add(c);
+            c = new numberCard(color, i);
+            initialDeck.add(c);
+
+        }
+
+        c2 = new actionCard(color, "DrawTwo");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "DrawTwo");
+        initialDeck.add(c);
+
+        c2 = new actionCard(color, "Skip");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "Skip");
+        initialDeck.add(c);
+
+
+        c2 = new actionCard(color, "Reverse");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "Reverse");
+        initialDeck.add(c);
+
+        c2 = new actionCard(color, "Wild");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "WildDrawFour");
+        initialDeck.add(c);
+
+
+        // Creates all Blue cards
+        color = "Blue";
+        c = new numberCard(color, 0);
+        initialDeck.add(c);
+
+        for (int i = 1; i < 10; i++) {
+            c = new numberCard(color, i);
+            initialDeck.add(c);
+            c = new numberCard(color, i);
+            initialDeck.add(c);
+
+        }
+
+        c2 = new actionCard(color, "DrawTwo");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "DrawTwo");
+        initialDeck.add(c);
+
+        c2 = new actionCard(color, "Skip");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "Skip");
+        initialDeck.add(c);
+
+
+        c2 = new actionCard(color, "Reverse");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "Reverse");
+        initialDeck.add(c);
+
+        c2 = new actionCard(color, "Wild");
+        initialDeck.add(c);
+        c2 = new actionCard(color, "WildDrawFour");
+        initialDeck.add(c);
     }
 
     /**
