@@ -2,7 +2,7 @@
  * Represents an actionCard, a type of Card.
  *
  * @author Elizabeth Sutherland
- * @author Melina
+ * @author Melina Schaum
  */
 public class actionCard extends Card{
     /**

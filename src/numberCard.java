@@ -36,7 +36,12 @@ public class numberCard extends Card{
      */
     @Override
     public boolean compare(Card other) {
-       return true;
+        if(other instanceof numberCard){
+            if(this.num == ((numberCard) other).num || this.getColor().equals(other.getColor())){
+                return true;
+            }
+        }
+       return false;
     }
 
 }
