@@ -226,13 +226,6 @@ public class Game {
         return false;
     }
 
-    /**
-     * Checks whether any of the Game's players are out of cards.
-     * @return true if a player is out of cards, false if not.
-     */
-    public boolean playerDone() {
-        return false;
-    }
 
     /**
      * Shuffles the discard pile once the draw pile is empty and randomly redistributes all the cards back to the drawPile stack.

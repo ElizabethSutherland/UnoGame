@@ -41,5 +41,30 @@ public class Player {
         return this.name;
     }
 
+    /**
+     * Checks if the player has just 1 card left in their hand.
+     * @return whether true if there is exactly 1 card remaining, false if not
+     */
+    public boolean hasOneCard() {
+        if (cards.size() == 1) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+
+    /**
+     * Checks if the player has just 0 card left in their hand.
+     * @return whether true if they have no cards left, false if not
+     */
+    public boolean hasNoCards() {
+        if (cards.size() == 0) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
 
 }
