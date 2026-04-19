@@ -223,7 +223,7 @@ public class Game {
      * @return true if it is empty, false if not.
      */
     public boolean drawPileEmpty() {
-        return false;
+        return drawPile.empty();
     }
 
     /**
