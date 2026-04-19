@@ -215,15 +215,49 @@ public class Game {
      * @param i the index in the players array that corresponds to the specific player.
      */
     public void play(int i) {
+
+        // Determine if top card in discard pile is action card and do appropriate actions
+
+
         Player p = players.get(i);
+        ArrayList<Card> validCards = new ArrayList<>();
+        for (int n = 0; n < p.getHand().size(); n++) {
+            Card c = p.getHand().get(n);
+            if(c.compare(discardPile.get(discardPile.size() - 1))) {
+                validCards.add(c);
+            }
+        }
+        System.out.println("You can play: ");
+        for (int n = 0; n < validCards.size(); n++) {
+            Card c = validCards.get(n);
+            System.out.println("("+n+") a " + c.getProperties());
+        }
+        Scanner in = new Scanner(System.in);
+        int num = in.nextInt();
+        Card c = validCards.get(num);
+        discardPile.add(c);
+        p.getHand().remove(c);
+
+        if (in.hasNext()) {
+            if ((in.next().equals("uno") || in.next().equals("Uno")) && p.hasOneCard()) {
+                System.out.println("Yay!!");
+            } else {
+                for (int n = 0; n < 4; n++) {
+                    drawPileEmpty();
+                    p.add(drawPile.pop());
+                }
+            }
+        }
     }
 
     /**
      * Checks whether the draw pile is empty.
      * @return true if it is empty, false if not.
      */
-    public boolean drawPileEmpty() {
-        return drawPile.empty();
+    public void drawPileEmpty() {
+        if (drawPile.empty()) {
+            shuffle(discardPile);
+        }
     }
 
 
@@ -240,6 +274,7 @@ public class Game {
             shuffledDeck.push(deck.get(index));
             deck.remove(index); //Removes random card from original deck, so that it isn't picked again.
         }
+        discardPile = deck;
         drawPile = shuffledDeck; //Updates the drawPile to be the newly shuffled stack.
     }
 

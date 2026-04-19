@@ -47,6 +47,13 @@ public class numberCard extends Card{
        return false;
     }
 
-    // method getProperties
+    /**
+     * Gets card's properties
+     * @return the card's properties
+     */
+    public String getProperties() {
+        String property = getColor() + " " + getNum();
+        return property;
+    }
 
 }

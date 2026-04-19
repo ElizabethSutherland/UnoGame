@@ -41,6 +41,15 @@ public class Player {
         return this.name;
     }
 
+
+    /**
+     * Gets the player's hand.
+     * @return the player's hand.
+     */
+    public ArrayList<Card> getHand() {
+        return cards;
+    }
+
     /**
      * Checks if the player has just 1 card left in their hand.
      * @return whether true if there is exactly 1 card remaining, false if not

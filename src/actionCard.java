@@ -49,4 +49,12 @@ public class actionCard extends Card{
         return false;
     }
 
+    /**
+     * Gets card's properties
+     * @return the card's properties
+     */
+    public String getProperties() {
+        String property = getColor() + " " + getType();
+        return property;
+    }
 }

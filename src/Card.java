@@ -40,4 +40,6 @@ public abstract class Card {
      * @return true if the two cards share all the same characteristics, false if not
      */
     public abstract boolean compare(Card other);
+
+    public abstract String getProperties();
 }
