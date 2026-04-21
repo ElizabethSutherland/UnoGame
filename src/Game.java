@@ -35,6 +35,7 @@ public class Game {
     private String winner;
 
     boolean used = false;
+    boolean nextTurnDone;
 
     /**
      * Creates a new Game, initializing players through scanner input and creating card stacks/distributing cards to players
@@ -240,8 +241,14 @@ public class Game {
     public void play(int i) {
         Player p = players.get(i);
         ArrayList<Card> validCards = new ArrayList<>();
+        if (nextTurnDone == true) {
+            used = false;
+        }
+        else {
+            used = true;
+        }
 
-
+        // Makes player draw two or four cards if a DrawTwo or WildDrawFour is on top of the discardPile.
         if (used == false) {
             Card topCard = discardPile.get(discardPile.size()-1);
             if (topCard instanceof actionCard) {
@@ -249,22 +256,27 @@ public class Game {
                     for (int j = 0; j < 2; j++) {
                         p.add(drawPile.pop());
                     }
-                    System.out.println("A draw two card is on top. You have drawn two cards, so " + p.getName() + " you now have " + p.getHand().size() + " cards in your hand.");
+                    System.out.println(p.getName() + ": A draw two card is on top. You have drawn two cards, so you now have " + p.getHand().size() + " cards in your hand.");
+                    System.out.println();
                     used = true;
+                    nextTurnDone = false;
                     return;
                 }
                 else if (((actionCard) topCard).getType().equals("WildDrawFour")) {
                     for (int j = 0; j < 4; j++) {
                         p.add(drawPile.pop());
                     }
-                    System.out.println("A wild draw four card is on top. You have drawn four cards, so " + p.getName() + " you now have " + p.getHand().size() + " cards in your hand.");
+                    System.out.println(p.getName() + ": A wild draw four card is on top. You have drawn four cards, so you now have " + p.getHand().size() + " cards in your hand.");
+                    System.out.println();
                     used = true;
+                    nextTurnDone = false;
                     return;
                 }
             }
         }
 
 
+        // If top card in the discard pile is not a DrawTwo or a WildDrawFour,
         // Find valid cards in the players hand and add to validCards arrayList.
         for (int n = 0; n < p.getHand().size(); n++) {
             Card c = p.getHand().get(n);
@@ -306,6 +318,8 @@ public class Game {
                                 Card card = p.getHand().get(n);
                                 System.out.print(card.getProperties() + ", ");
                             }
+                            System.out.println();
+                            System.out.println();
                             System.out.println("Enter your chosen color EXACTLY: Red, Yellow, Green, Blue.");
                             String newColor = color.next();
 
@@ -330,6 +344,8 @@ public class Game {
             }
 
             System.out.println("You now have " + p.getHand().size() + " cards left in your hand.");
+            System.out.println();
+
 
             if (p.hasOneCard()) {
                 if (in.hasNext()) {
@@ -350,15 +366,20 @@ public class Game {
         else {
             Card c = drawPile.pop();
             p.add(c);
-            System.out.println("You have no valid cards." + p.getName() + ", you now have " + p.getHand().size() + " cards in your hand.");
+            System.out.println(p.getName() + ": You have no valid cards. You now have " + p.getHand().size() + " cards in your hand.");
+            System.out.println();
         }
 
         if (p.getHand().size() == 0) {
             outOfCards = true;
             winner = p.getName();
         }
-        boolean used = false;
+        nextTurnDone = true;
     }
+
+
+
+
 
     /**
      * Checks whether the draw pile is empty and shuffles the discardPile if it is.
