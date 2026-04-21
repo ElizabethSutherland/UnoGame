@@ -25,6 +25,11 @@ public class Game {
     private ArrayList<Card> discardPile = new ArrayList<>();
 
     /**
+     * Boolean that represents whether any player is out of cards.
+     */
+    private boolean outOfCards = false;
+
+    /**
      * Creates a new Game, initializing players through scanner input and creating card stacks/distributing cards to players
      * through the distributeCards() method
      */
@@ -248,7 +253,7 @@ public class Game {
                 System.out.println("("+n+") a " + c.getProperties());
             }
 
-            // Allow user to select which card they would like to play.
+            // Allow user to select which card they would like to play; exception caught if player doesn't enter a number.
             Scanner in = new Scanner(System.in);
             int check = 0;
             while(check != 1) {
@@ -259,6 +264,32 @@ public class Game {
                     // Add chosen card to discard pile and remove from player's hand.
                     discardPile.add(c);
                     p.getHand().remove(c);
+                    if (c instanceof actionCard) {
+                        // If the played card is a wildcard
+                        if (((actionCard) c).getType().equals("Wild") || ((actionCard) c).getType().equals("WildDrawFour") ) {
+
+                            // Allow user to see the cards in their hand and choose the new color for the wildcard.
+                            Scanner color = new Scanner(System.in);
+                            System.out.println("These are all the remaining cards in your hand:");
+                            for (int n = 0; n < p.getHand().size(); n++) {
+                                Card card = p.getHand().get(n);
+                                System.out.print(card.getProperties() + ", ");
+                            }
+                            System.out.println("Enter your chosen color EXACTLY: Red, Yellow, Green, Blue.");
+                            String newColor = color.next();
+
+                            // Ensures that the player enters a valid color name.
+                            boolean validColor = false;
+                            while (validColor == false){
+                                try {
+                                    c.setColor(newColor);
+                                    validColor = true;
+                                } catch(Exception e) {
+                                    System.out.println("Invalid color. Please try again.");
+                                }
+                            }
+                        }
+                    }
                 }catch (Exception e){
                     System.out.println("Not a valid card. Please enter one of the listed numbers.");
                     if (in.hasNext()){
@@ -286,7 +317,13 @@ public class Game {
 
         // If the player has no valid cards...has to draw a card.
         else {
+            Card c = drawPile.pop();
+            p.add(c);
+            System.out.println("You have no valid cards." + p.getName() + ", you now have " + p.getHand().size() + " cards in your hand.");
+        }
 
+        if (p.getHand().size() == 0) {
+            outOfCards = true;
         }
     }
 

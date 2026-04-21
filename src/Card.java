@@ -30,7 +30,13 @@ public abstract class Card {
     /**
      * Sets a Card's color
      */
-    public void setColor(String color) {
+    public void setColor(String color) throws Exception {
+        if (!(color.equals("Red") || color.equals("Yellow") || color.equals("Green") || color.equals("Blue"))) {
+            throw new Exception();
+        }
+        else {
+            this.color = color;
+        }
 
     }
 
