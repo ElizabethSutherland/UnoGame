@@ -30,6 +30,13 @@ public class Game {
     private boolean outOfCards = false;
 
     /**
+     * String that represents the winner of the game.
+     */
+    private String winner;
+
+    boolean used = false;
+
+    /**
      * Creates a new Game, initializing players through scanner input and creating card stacks/distributing cards to players
      * through the distributeCards() method
      */
@@ -234,6 +241,30 @@ public class Game {
         Player p = players.get(i);
         ArrayList<Card> validCards = new ArrayList<>();
 
+
+        if (used == false) {
+            Card topCard = discardPile.get(discardPile.size()-1);
+            if (topCard instanceof actionCard) {
+                if (((actionCard) topCard).getType().equals("DrawTwo")) {
+                    for (int j = 0; j < 2; j++) {
+                        p.add(drawPile.pop());
+                    }
+                    System.out.println("A draw two card is on top. You have drawn two cards, so " + p.getName() + " you now have " + p.getHand().size() + " cards in your hand.");
+                    used = true;
+                    return;
+                }
+                else if (((actionCard) topCard).getType().equals("WildDrawFour")) {
+                    for (int j = 0; j < 4; j++) {
+                        p.add(drawPile.pop());
+                    }
+                    System.out.println("A wild draw four card is on top. You have drawn four cards, so " + p.getName() + " you now have " + p.getHand().size() + " cards in your hand.");
+                    used = true;
+                    return;
+                }
+            }
+        }
+
+
         // Find valid cards in the players hand and add to validCards arrayList.
         for (int n = 0; n < p.getHand().size(); n++) {
             Card c = p.getHand().get(n);
@@ -324,7 +355,9 @@ public class Game {
 
         if (p.getHand().size() == 0) {
             outOfCards = true;
+            winner = p.getName();
         }
+        boolean used = false;
     }
 
     /**
@@ -358,7 +391,18 @@ public class Game {
      * Plays an entire game of uno.
      */
     public void playGame() {
-        return;
+        while (true) {
+
+
+
+
+
+            if (outOfCards == true) {
+                break;
+            }
+
+        }
+        System.out.println("The winner of the game is " + winner + ". Congratulations!!");
     }
 
 

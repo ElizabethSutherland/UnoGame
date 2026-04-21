@@ -13,6 +13,12 @@ public class UnoGame {
         game.play(1);
         game.play(0);
         game.play(1);
+        game.play(0);
+        game.play(1);
+        game.play(0);
+        game.play(1);
+        game.play(0);
+        game.play(1);
     }
     // main method that creates a game and then runs it
 
