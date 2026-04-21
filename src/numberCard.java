@@ -51,6 +51,7 @@ public class numberCard extends Card{
      * Gets card's properties
      * @return the card's properties
      */
+    @Override
     public String getProperties() {
         String property = getColor() + " " + getNum();
         return property;

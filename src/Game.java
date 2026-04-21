@@ -3,6 +3,7 @@ import java.util.Stack;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+
 /**
  * A class that represents a Game of Uno.
  *
@@ -31,6 +32,8 @@ public class Game {
         Scanner in = new Scanner(System.in);
         boolean valid = false;
         int num = 0;
+
+        // User indicates the number of players in teh game
         while(!valid) {
             System.out.println("How many players?: ");
             num = in.nextInt();
@@ -43,12 +46,15 @@ public class Game {
             }
         }
 
+        // User enters the player's names
         for (int i = 0; i < num; i++) {
             System.out.println("Enter player " + (i + 1) + "'s name: ");
             String name = in.next();
             Player newPlayer = new Player(name);
             players.add(newPlayer);
         }
+
+        // Card deck is created and 7 cards are distributed to each player
         distributeCards();
     }
 
@@ -59,13 +65,18 @@ public class Game {
     public void distributeCards() {
         createCardDeck();
         for (int i = 0; i < players.size(); i++) {
-            for (int j = 0; j < 7; i++) {
+            for (int j = 0; j < 7; j++) {
                 Card c = drawPile.pop();
                 players.get(i).add(c);
             }
         }
+        discardPile.add(drawPile.pop());
+
     }
 
+    /**
+     * Creates a standard deck of Uno cards.
+     */
     public void createCardDeck() {
         ArrayList<Card> initialDeck = new ArrayList<>();
 
@@ -83,25 +94,25 @@ public class Game {
         }
 
         actionCard c2 = new actionCard(color, "DrawTwo");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "DrawTwo");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
         c2 = new actionCard(color, "Skip");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "Skip");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
 
         c2 = new actionCard(color, "Reverse");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "Reverse");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
         c2 = new actionCard(color, "Wild");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "WildDrawFour");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
 
         // Creates all Green Cards
@@ -118,25 +129,25 @@ public class Game {
         }
 
         c2 = new actionCard(color, "DrawTwo");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "DrawTwo");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
         c2 = new actionCard(color, "Skip");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "Skip");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
 
         c2 = new actionCard(color, "Reverse");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "Reverse");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
         c2 = new actionCard(color, "Wild");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "WildDrawFour");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
         // Creates all yellow cards
         color = "Yellow";
@@ -152,25 +163,25 @@ public class Game {
         }
 
         c2 = new actionCard(color, "DrawTwo");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "DrawTwo");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
         c2 = new actionCard(color, "Skip");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "Skip");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
 
         c2 = new actionCard(color, "Reverse");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "Reverse");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
         c2 = new actionCard(color, "Wild");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "WildDrawFour");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
 
         // Creates all Blue cards
@@ -187,25 +198,25 @@ public class Game {
         }
 
         c2 = new actionCard(color, "DrawTwo");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "DrawTwo");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
         c2 = new actionCard(color, "Skip");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "Skip");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
 
         c2 = new actionCard(color, "Reverse");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "Reverse");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
         c2 = new actionCard(color, "Wild");
-        initialDeck.add(c);
+        initialDeck.add(c2);
         c2 = new actionCard(color, "WildDrawFour");
-        initialDeck.add(c);
+        initialDeck.add(c2);
 
         shuffle(initialDeck);
     }
@@ -215,44 +226,61 @@ public class Game {
      * @param i the index in the players array that corresponds to the specific player.
      */
     public void play(int i) {
-
-        // Determine if top card in discard pile is action card and do appropriate actions
-
-
         Player p = players.get(i);
         ArrayList<Card> validCards = new ArrayList<>();
+
+        // Find valid cards in the players hand and add to validCards arrayList.
         for (int n = 0; n < p.getHand().size(); n++) {
             Card c = p.getHand().get(n);
             if(c.compare(discardPile.get(discardPile.size() - 1))) {
                 validCards.add(c);
             }
         }
-        System.out.println("You can play: ");
-        for (int n = 0; n < validCards.size(); n++) {
-            Card c = validCards.get(n);
-            System.out.println("("+n+") a " + c.getProperties());
-        }
-        Scanner in = new Scanner(System.in);
-        int num = in.nextInt();
-        Card c = validCards.get(num);
-        discardPile.add(c);
-        p.getHand().remove(c);
+        Card top = discardPile.get(discardPile.size() -1);
 
-        if (in.hasNext()) {
-            if ((in.next().equals("uno") || in.next().equals("Uno")) && p.hasOneCard()) {
-                System.out.println("Yay!!");
-            } else {
-                for (int n = 0; n < 4; n++) {
-                    drawPileEmpty();
-                    p.add(drawPile.pop());
+        // If player has at least one valid card
+        if (!validCards.isEmpty()) {
+
+            // Print out the values of cards that can be played
+            System.out.println(p.getName() + ": Top card is a " + top.getProperties() +". You can play: ");
+            for (int n = 0; n < validCards.size(); n++) {
+                Card c = validCards.get(n);
+                System.out.println("("+n+") a " + c.getProperties());
+            }
+
+            // Allow user to select which card they would like to play.
+            Scanner in = new Scanner(System.in);
+            int num = in.nextInt();
+            Card c = validCards.get(num);
+
+            // Add chosen card to discard pile and remove from player's hand.
+            discardPile.add(c);
+            p.getHand().remove(c);
+            System.out.println("You now have " + p.getHand().size() + " cards left in your hand.");
+
+            if (p.hasOneCard()) {
+                if (in.hasNext()) {
+                    if ((in.next().equals("uno") || in.next().equals("Uno"))) {
+                        System.out.println("Yay!!");
+                    }
+                } else {
+                    System.out.println("You did not say uno. Penalty: +4 cards.");
+                    for (int n = 0; n < 4; n++) {
+                        drawPileEmpty();
+                        p.add(drawPile.pop());
+                    }
                 }
             }
+        }
+
+        // If the player has no valid cards...has to draw a card.
+        else {
+
         }
     }
 
     /**
-     * Checks whether the draw pile is empty.
-     * @return true if it is empty, false if not.
+     * Checks whether the draw pile is empty and shuffles the discardPile if it is.
      */
     public void drawPileEmpty() {
         if (drawPile.empty()) {

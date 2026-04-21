@@ -53,6 +53,7 @@ public class actionCard extends Card{
      * Gets card's properties
      * @return the card's properties
      */
+    @Override
     public String getProperties() {
         String property = getColor() + " " + getType();
         return property;
