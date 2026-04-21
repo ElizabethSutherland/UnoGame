@@ -250,12 +250,23 @@ public class Game {
 
             // Allow user to select which card they would like to play.
             Scanner in = new Scanner(System.in);
-            int num = in.nextInt();
-            Card c = validCards.get(num);
+            int check = 0;
+            while(check != 1) {
+                try {
+                    int num = in.nextInt();
+                    Card c = validCards.get(num);
+                    check++;
+                    // Add chosen card to discard pile and remove from player's hand.
+                    discardPile.add(c);
+                    p.getHand().remove(c);
+                }catch (Exception e){
+                    System.out.println("Not a valid card. Please enter one of the listed numbers.");
+                    if (in.hasNext()){
+                        in.next();
+                    }
+                }
+            }
 
-            // Add chosen card to discard pile and remove from player's hand.
-            discardPile.add(c);
-            p.getHand().remove(c);
             System.out.println("You now have " + p.getHand().size() + " cards left in your hand.");
 
             if (p.hasOneCard()) {
