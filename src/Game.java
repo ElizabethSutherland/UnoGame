@@ -37,6 +37,9 @@ public class Game {
     boolean used = false;
     boolean nextTurnDone;
 
+    boolean positive = true;
+    boolean skip = false;
+
     /**
      * Creates a new Game, initializing players through scanner input and creating card stacks/distributing cards to players
      * through the distributeCards() method
@@ -84,7 +87,6 @@ public class Game {
             }
         }
         discardPile.add(drawPile.pop());
-
     }
 
     /**
@@ -254,6 +256,7 @@ public class Game {
             if (topCard instanceof actionCard) {
                 if (((actionCard) topCard).getType().equals("DrawTwo")) {
                     for (int j = 0; j < 2; j++) {
+                        drawPileEmpty();
                         p.add(drawPile.pop());
                     }
                     System.out.println(p.getName() + ": A draw two card is on top. You have drawn two cards, so you now have " + p.getHand().size() + " cards in your hand.");
@@ -264,6 +267,7 @@ public class Game {
                 }
                 else if (((actionCard) topCard).getType().equals("WildDrawFour")) {
                     for (int j = 0; j < 4; j++) {
+                        drawPileEmpty();
                         p.add(drawPile.pop());
                     }
                     System.out.println(p.getName() + ": A wild draw four card is on top. You have drawn four cards, so you now have " + p.getHand().size() + " cards in your hand.");
@@ -321,17 +325,31 @@ public class Game {
                             System.out.println();
                             System.out.println();
                             System.out.println("Enter your chosen color EXACTLY: Red, Yellow, Green, Blue.");
-                            String newColor = color.next();
+
 
                             // Ensures that the player enters a valid color name.
                             boolean validColor = false;
                             while (validColor == false){
                                 try {
+                                    String newColor = color.next();
                                     c.setColor(newColor);
                                     validColor = true;
                                 } catch(Exception e) {
                                     System.out.println("Invalid color. Please try again.");
                                 }
+                            }
+                        }
+                        else {
+                            if (((actionCard) c).getType().equals("Reverse")) {
+                                if (positive == true) {
+                                    positive = false;
+                                }
+                                else {
+                                    positive = true;
+                                }
+                            }
+                            if (((actionCard) c).getType().equals("Skip")) {
+                                skip = true;
                             }
                         }
                     }
@@ -346,24 +364,30 @@ public class Game {
             System.out.println("You now have " + p.getHand().size() + " cards left in your hand.");
             System.out.println();
 
-
+            // This is not working correctly -- make it just prompt-based?
             if (p.hasOneCard()) {
-                if (in.hasNext()) {
-                    if ((in.next().equals("uno") || in.next().equals("Uno"))) {
-                        System.out.println("Yay!!");
+                System.out.println("Say Uno:");
+                String word = in.next();
+
+                if ((word.equals("uno") || word.equals("Uno"))) {
+                    System.out.println("Yay! You said uno!");
+                    System.out.println();
                     }
-                } else {
-                    System.out.println("You did not say uno. Penalty: +4 cards.");
+                else {
+                    System.out.println("You did not say uno when you had one card remaining. Penalty: +4 cards.");
                     for (int n = 0; n < 4; n++) {
                         drawPileEmpty();
                         p.add(drawPile.pop());
                     }
                 }
             }
+
+            nextTurnDone = true;
         }
 
         // If the player has no valid cards...has to draw a card.
         else {
+            drawPileEmpty();
             Card c = drawPile.pop();
             p.add(c);
             System.out.println(p.getName() + ": You have no valid cards. You now have " + p.getHand().size() + " cards in your hand.");
@@ -374,7 +398,6 @@ public class Game {
             outOfCards = true;
             winner = p.getName();
         }
-        nextTurnDone = true;
     }
 
 
@@ -386,7 +409,10 @@ public class Game {
      */
     public void drawPileEmpty() {
         if (drawPile.empty()) {
+            Card c = discardPile.remove(discardPile.size()-1);
             shuffle(discardPile);
+            discardPile.add(c);
+            System.out.println("Draw pile was out of cards. Shuffle successful");
         }
     }
 
@@ -408,16 +434,39 @@ public class Game {
         drawPile = shuffledDeck; //Updates the drawPile to be the newly shuffled stack.
     }
 
+    public int updatei(int i) {
+        if (positive == true) {
+            i++;
+            if (skip == true) {
+                i++;
+            }
+            skip = false;
+            if (i > players.size() - 1) {
+                i = i - players.size();
+            }
+        }
+        else {
+            i--;
+            if (skip == true) {
+                i--;
+            }
+            skip = false;
+            if (i < 0) {
+                i = i + players.size();
+            }
+        }
+        return i;
+    }
+
+
     /**
      * Plays an entire game of uno.
      */
     public void playGame() {
+        int i = 0;
         while (true) {
-
-
-
-
-
+            play(i);
+            i = updatei(i);
             if (outOfCards == true) {
                 break;
             }

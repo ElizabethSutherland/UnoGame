@@ -7,18 +7,7 @@
 public class UnoGame {
     public static void main(String[] args) {
         Game game = new Game();
-        game.play(0);
-        game.play(1);
-        game.play(0);
-        game.play(1);
-        game.play(0);
-        game.play(1);
-        game.play(0);
-        game.play(1);
-        game.play(0);
-        game.play(1);
-        game.play(0);
-        game.play(1);
+        game.playGame();
     }
     // main method that creates a game and then runs it
 
