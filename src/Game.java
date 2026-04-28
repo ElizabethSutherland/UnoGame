@@ -448,6 +448,11 @@ public class Game {
         drawPile = shuffledDeck; //Updates the drawPile to be the newly shuffled stack.
     }
 
+    /**
+     * Updates int i to be used to determine which player's turn it is, depending on if skips or reverses were used.
+     * @param i the index of the current player whose turn it was.
+     * @return an updated index to be used in players.
+     */
     public int updatei(int i) {
         if (positive == true) {
             i++;

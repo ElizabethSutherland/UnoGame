@@ -29,6 +29,7 @@ public abstract class Card {
 
     /**
      * Sets a Card's color
+     * @param color the color that the card will be set to.
      */
     public void setColor(String color) throws Exception {
         if (!(color.equals("Red") || color.equals("Yellow") || color.equals("Green") || color.equals("Blue"))) {
@@ -47,5 +48,9 @@ public abstract class Card {
      */
     public abstract boolean compare(Card other);
 
+    /**
+     * Gets the card's properties
+     * @return String of the card's properties
+     */
     public abstract String getProperties();
 }

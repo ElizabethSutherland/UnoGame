@@ -12,8 +12,8 @@ public class actionCard extends Card{
 
     /**
      * Creates an actionCard that has a color and a type.
-     * @param color
-     * @param type
+     * @param color the color of the action Card being created
+     * @param type the type of the action card being created
      */
     public actionCard(String color, String type) {
         super(color);
