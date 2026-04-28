@@ -7,7 +7,6 @@
 public class numberCard extends Card{
     /**
      * An integer representing the number on the card.
-
      */
     private int num;
 

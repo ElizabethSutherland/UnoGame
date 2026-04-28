@@ -9,6 +9,4 @@ public class UnoGame {
         Game game = new Game();
         game.playGame();
     }
-    // main method that creates a game and then runs it
-
 }

@@ -34,10 +34,24 @@ public class Game {
      */
     private String winner;
 
+    /**
+     * Boolean that determines whether a drawFour or a drawTwo card has been used
+     */
     boolean used = false;
+
+    /**
+     * Boolean that keeps track of whether a player has put another card on top of the discardPile.
+     */
     boolean nextTurnDone;
 
+    /**
+     * Boolean that keeps track of whether the play is going clockwise or counterclockwise.
+     */
     boolean positive = true;
+
+    /**
+     * Boolean that determines whether the next player should be skipped.
+     */
     boolean skip = false;
 
     /**
@@ -364,7 +378,7 @@ public class Game {
             System.out.println("You now have " + p.getHand().size() + " cards left in your hand.");
             System.out.println();
 
-            // This is not working correctly -- make it just prompt-based?
+            // Prompts user to say uno if said player only has one card remaining.
             if (p.hasOneCard()) {
                 System.out.println("Say Uno:");
                 String word = in.next();
@@ -394,7 +408,7 @@ public class Game {
             System.out.println();
         }
 
-        if (p.getHand().size() == 0) {
+        if (p.hasNoCards()) {
             outOfCards = true;
             winner = p.getName();
         }
@@ -474,32 +488,4 @@ public class Game {
         }
         System.out.println("The winner of the game is " + winner + ". Congratulations!!");
     }
-
-
-
-    // Supplementary notes that may be helpful:
-    // On each player's turn:
-    // method that (using help from the "compare" methods in card class) traverses through cards in players hand and checks
-    // which ones can be played on the top card in the discard pile (lists options using getName methods in card classes and tells user to pick
-    // appropriate index in their array of cards (if not, call a method that allows user to draw a card from the draw pile)
-    // this card is then placed on top of the discard stack. (if card is +4 or a wild, then player will be prompted to change its color)
-
-    // If the top card is an action card:
-    // beforehand...if card on top of discard is an action card, then take the appropriate action.
-    // skip: update i in the arraylist so that it refers to the next player (boolean saying it was acknowledged)
-    // draw 2: player must automatically draw two cards from the draw pile...cards should be added to their arraylist of cards
-    // draw 4: the player who plays this card will be prompted to change the color of the card....the player who receives it will
-    // have to draw 4 cards from the draw pile...they will be added to their card arraylist
-    // reverse: switches the state of the "clockwise" boolean, impacting the way i changes and in what order the players
-    // are accessed in the arraylist
-
-
-    // Supposed to use stacks here: (undo-redo?)
-    // will need a method for drawing card from draw pile
-    // will need a method for discarding card in discard pile
-
-
-    // big method that runs the entire game (using methods above + some others from card class)
-
-    // if draw pile (stack) is empty, then cards in draw pile need to be shuffled somehow and added to the draw pile
 }
